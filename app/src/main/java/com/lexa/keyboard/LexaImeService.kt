@@ -77,6 +77,7 @@ class LexaImeService : InputMethodService() {
         addKey(bottom, "?123", 1.1f) { english = !english; setInputView(onCreateInputView()) }
         addKey(bottom, "🌐", 0.8f) { english = !english; setInputView(onCreateInputView()) }
         addKey(bottom, "::", 1.0f) { triggerTyping() }
+        addKey(bottom, "إيقاف", 1.0f) { stopTyping() }
         addKey(bottom, "،", 0.8f) { currentInputConnection?.commitText("،", 1) }
         addKey(bottom, "مسافة", 2.5f) { currentInputConnection?.commitText(" ", 1) }
         addKey(bottom, "↵", 0.9f) { currentInputConnection?.commitText("\n", 1) }
@@ -113,6 +114,12 @@ class LexaImeService : InputMethodService() {
             setMargins(2, 2, 2, 2)
         }
         row.addView(button, lp)
+    }
+
+    private fun stopTyping() {
+        running = false
+        handler.removeCallbacksAndMessages(null)
+        if (::status.isInitialized) status.text = "توقفنا • الإرسال بإيدك"
     }
 
     private fun triggerTyping() {
